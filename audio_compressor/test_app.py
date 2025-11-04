@@ -27,13 +27,12 @@ def create_dummy_audio(channels, filename):
 
 def test_compress_audio(client):
     # Create a dummy stereo audio file
-    dummy_audio, filename = create_dummy_audio(2, 'test.mp3')
-
-    # Get the size before the buffer is consumed
-    original_size = len(dummy_audio.getvalue())
+    dummy_audio, _ = create_dummy_audio(2, 'test.mp3')
+    audio_data = dummy_audio.getvalue()
+    original_size = len(audio_data)
 
     # Send a POST request to the /compress endpoint
-    response = client.post('/compress', data={'file': (dummy_audio, filename)})
+    response = client.post('/compress', data=audio_data, content_type='application/octet-stream')
 
     # Check that the response is valid
     assert response.status_code == 200
